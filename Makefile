@@ -155,3 +155,19 @@ stub-gh-pages-actions:
 .PHONY: check-fmt
 check-fmt: ## Verify Markdown formatting
 	$(MDTABLEFIX) --check $(MDTABLEFIX_SELECT) $(MDTABLEFIX_RULES)
+
+.PHONY: lint yamllint actionlint
+
+YAMLLINT ?= yamllint
+ACTIONLINT ?= actionlint
+
+lint: yamllint actionlint ## Lint the YAML files and workflows
+
+# yamllint reads `.yamllint.yml`, which extends `.yamllint-estate.yml`, and
+# resolves that path against the working directory, so it runs from the root.
+yamllint: ## Lint every tracked YAML file strictly
+	git ls-files --cached -- '*.yml' '*.yaml' >/dev/null
+	git ls-files -z '*.yml' '*.yaml' | xargs -0 -r $(YAMLLINT) --strict --
+
+actionlint: ## Lint the GitHub Actions workflows, including their shell scripts
+	$(ACTIONLINT)

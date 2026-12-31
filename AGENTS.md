@@ -63,6 +63,8 @@
   - Passes all relevant unit and behavioural tests according to the guidelines
     above. (Use `make test` to verify).
   - Passes lint checks. (Use `make lint` to verify).
+  - `make lint` runs `yamllint --strict` and `actionlint`; put yamllint 1.38.0,
+    actionlint 1.7.12 and ShellCheck on `PATH`.
   - Adheres to formatting standards tested using a formatting validator. (Use
     `make check-fmt` to verify).
 
